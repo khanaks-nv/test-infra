@@ -7,6 +7,7 @@ import useSWR from "swr";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
+
 export default function TablePanel({
   // Human-readable title for this panel.
   title,
@@ -101,6 +102,7 @@ export function TablePanelWithData({
 
   return (
     <>
+      <Header />
       <DataGrid
         style={customStyle}
         {...dataGridProps}
@@ -112,7 +114,6 @@ export function TablePanelWithData({
           showFooter && pageSize === undefined && !disableAutoPageSize
         }
         pageSize={pageSize}
-        slots={{ toolbar: Header }}
       />
     </>
   );
